@@ -1,0 +1,80 @@
+name: RealityRP
+version: '1.0.0'
+main: gg.realityrp.plugin.RealityRPPlugin
+api-version: '26.1'
+description: Official RealityRP Paper 26.1.2 plugin providing Economy, Custom Health Regeneration, HUD Sync, and Discord Auth.
+authors:
+  - RealityRP
+
+commands:
+  link:
+    description: Link your Minecraft account with Discord
+    usage: /link [code]
+    permission: realityrp.link
+  realityrp:
+    description: Manage RealityRP integration settings
+    aliases: [vespera, rrp]
+    usage: /realityrp <status|reload|clearcache>
+    permission: realityrp.admin
+  balance:
+    description: View your Wallet and Bank balances
+    aliases: [bal]
+    usage: /balance
+    permission: realityrp.economy
+  wallet:
+    description: View your Wallet balance
+    usage: /wallet
+    permission: realityrp.economy
+  bank:
+    description: View your Bank balance
+    usage: /bank
+    permission: realityrp.economy
+  deposit:
+    description: Deposit money from your Wallet to your Bank
+    aliases: [dep]
+    usage: /deposit <amount|all>
+    permission: realityrp.economy
+  withdraw:
+    description: Withdraw money from your Bank to your Wallet
+    aliases: [wd]
+    usage: /withdraw <amount|all>
+    permission: realityrp.economy
+  pay:
+    description: Send money from your Wallet to another player
+    usage: /pay <player> <amount>
+    permission: realityrp.economy
+  phone:
+    description: Open your RealityRP Smartphone
+    usage: /phone
+    permission: realityrp.phone
+  identity:
+    description: Open your RealityRP Identity Card
+    aliases: [id, idcard]
+    usage: /identity
+    permission: realityrp.identity
+
+permissions:
+  realityrp.link:
+    description: Allows linking Minecraft account to Discord
+    default: true
+  realityrp.chat.discord:
+    description: Allows player chat messages to be relayed to Discord
+    default: true
+  realityrp.economy:
+    description: Allows using RealityRP economy commands
+    default: true
+  realityrp.phone:
+    description: Allows opening your RealityRP Smartphone
+    default: true
+  realityrp.identity:
+    description: Allows viewing your RealityRP Identity Card
+    default: true
+  realityrp.character.create:
+    description: Allows creating a RealityRP character in the center slot
+    default: true
+  realityrp.character.select:
+    description: Allows selecting and playing an owned RealityRP character
+    default: true
+  realityrp.admin:
+    description: Allows reloading and inspecting RealityRP
+    default: op

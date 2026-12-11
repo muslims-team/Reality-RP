@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+dist/
+build/
+.vite/
+minecraft-plugin/build/
+minecraft-plugin/target/
+minecraft-plugin/.gradle/
+fabric-mod/build/
+fabric-mod/.gradle/
+fabric-mod/run/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+.env.rar
+*.pem
+*.key
+
+# Local archives (backups, not source)
+*.rar
+*.zip
+
+# Local Databases & Logs
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+logs/
+*.log
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

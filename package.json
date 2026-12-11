@@ -1,0 +1,17 @@
+{
+  "name": "vespera-mc-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified Minecraft Paper 26.1.2 + Central Node.js Backend + Discord.js Bot + React Vite Website ecosystem",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:bot": "npm --prefix discord-bot run dev",
+    "dev:web": "npm --prefix website run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:bot": "npm --prefix discord-bot run build",
+    "build:web": "npm --prefix website run build",
+    "build:all": "npm run build:backend && npm run build:bot && npm run build:web",
+    "test:backend": "npm --prefix backend test",
+    "test:bot": "npm --prefix discord-bot test"
+  }
+}

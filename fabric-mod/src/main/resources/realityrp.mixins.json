@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "gg.realityrp.mod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "AbstractContainerScreenMixin",
+    "ChatComponentMixin",
+    "InventoryScreenMixin",
+    "KeyBindsListMixin",
+    "MinecraftMixin",
+    "OptionsMixin",
+    "ScrollWheelHandlerMixin",
+    "SlotMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

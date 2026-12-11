@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "realityrp",
+  "version": "${version}",
+  "name": "RealityRP",
+  "description": "RealityRP client mod providing Discord authentication, Economy & Vitals HUD, and HUD customization.",
+  "authors": [
+    "RealityRP"
+  ],
+  "contact": {
+    "homepage": "https://realityrp.gg"
+  },
+  "license": "MIT",
+  "icon": "assets/realityrp/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "gg.realityrp.mod.RealityRPClientMod"
+    ]
+  },
+  "mixins": [
+    "realityrp.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

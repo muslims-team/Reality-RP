@@ -1,0 +1,94 @@
+# RealityRP Configuration for Paper 26.1.2
+
+backend:
+  # Base URL of your central Node.js backend (no trailing slash)
+  url: "http://localhost:4000"
+  # Must match PLUGIN_API_KEY in backend/.env
+  api-key: "replace-with-secure-plugin-api-key"
+  # HTTP request timeout in seconds
+  timeout-seconds: 10
+
+sync:
+  # Interval in seconds to send server status heartbeat & flush batched player stats
+  heartbeat-interval-seconds: 25
+  # Fallback poll interval (only active when WebSocket is disconnected)
+  fallback-poll-seconds: 15
+  # Maximum queued failed requests kept in memory while backend is sleeping/unreachable
+  max-retry-queue-size: 100
+
+features:
+  # Relay in-game chat to Discord and Discord chat to in-game
+  chat-bridge: true
+  # Require /link verification? (Optional; keep false to let everyone chat)
+  require-linked-chat: false
+  # Format for incoming Discord messages (MiniMessage syntax)
+  discord-chat-format: "<gray>[<aqua>Discord</aqua>]</gray> <white>{display}</white><gray>:</gray> <gray>{message}</gray>"
+  # Track block break/place & combat deltas for website leaderboards
+  track-statistics: true
+  # Local RP chat radius in blocks
+  local-chat-radius: 32.0
+
+economy:
+  # Currency symbol and display settings
+  currency-symbol: "$"
+  # Starting balances granted once to brand-new accounts
+  starting-wallet: 0.0
+  starting-bank: 0.0
+  # Minimum and maximum single transaction amount
+  min-transaction: 1.0
+  max-transaction: 1000000000.0
+
+health-regen:
+  # Server-authoritative custom health regeneration (replaces vanilla natural satiated regen)
+  enabled: true
+  # Percentage of player's maximum health restored each interval (default 4%)
+  percent-per-interval: 4.0
+  # Interval in seconds between regeneration ticks (default 4.0s)
+  interval-seconds: 4.0
+  # Minimum food level (0..20) required to regenerate health (default 18 = 9 drumsticks)
+  min-food-level: 18
+
+thirst:
+  # Server-authoritative thirst/hydration system synced with RealityRP HUD
+  enabled: true
+  # Base hydration percent drained per minute (sprinting and hot dimensions drain faster)
+  drain-per-minute: 2.5
+  # Minimum hydration percent required to allow natural custom health regeneration
+  min-regen-percent: 15.0
+  # Deal gentle non-lethal dehydration damage (down to 1 HP) when thirst reaches 0%
+  dehydration-damage: true
+
+client-mod:
+  # Require players to run the RealityRP Fabric mod (keep false so vanilla clients can still join)
+  require-mod: false
+  # Warn players running an incompatible RealityRP mod protocol version
+  warn-incompatible-version: true
+
+character-creation:
+  # Enforce mandatory character selection/creation before entering the RP world
+  enabled: true
+
+access-control:
+  # Enforce Discord link, guild membership, and required Discord role(s) before joining
+  enabled: true
+  # Discord Guild ID (leave empty to use backend DISCORD_GUILD_ID / bot config)
+  discord-guild-id: ""
+  # Required Discord Role IDs (leave empty to use backend configuration)
+  required-role-ids: []
+  # Match mode: ANY (player needs at least one role) or ALL (player needs every listed role)
+  role-match-mode: "ANY"
+  # Cache duration in seconds for positive authorization results
+  cache-duration-seconds: 60
+  # Periodic online player role refresh interval in seconds (0 disables periodic batch refresh)
+  role-refresh-interval-seconds: 120
+  # Deny connection if backend or Discord bot is unreachable (recommended true)
+  fail-closed-on-backend-error: true
+  # Even if a player is on Paper's whitelist, Discord role verification remains mandatory
+  require-discord-even-if-whitelisted: true
+  messages:
+    not-linked: "You must link your Minecraft account with Discord before joining."
+    missing-role: "You do not have the required Discord role to access this server."
+    not-member: "You must join our official Discord server first."
+    blocked: "Your linked account is currently blocked from accessing this server."
+    backend-unavailable: "Authentication service is temporarily unavailable. Please try again later."
+    role-revoked-kick: "Your access was revoked because you no longer hold the required Discord role."
