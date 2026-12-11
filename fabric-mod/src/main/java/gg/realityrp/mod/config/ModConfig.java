@@ -14,14 +14,15 @@ public final class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "realityrp-client.json";
     private static final String LEGACY_FILE_NAME = "vespera-discord-auth.json";
+    private static final String DEFAULT_BACKEND_URL = "https://reality-rp-qohz.onrender.com";
 
-    private String backendUrl = "http://localhost:4000";
+    private String backendUrl = DEFAULT_BACKEND_URL;
     private String characterScreenBackground = "config/realityrp/assets/character_bg.png";
     private String characterScreenLogo = "config/realityrp/assets/server_logo.png";
     private float characterScreenOverlayOpacity = 0.58f;
 
     public String backendUrl() {
-        String raw = backendUrl == null || backendUrl.isBlank() ? "http://localhost:4000" : backendUrl.trim();
+        String raw = backendUrl == null || backendUrl.isBlank() ? DEFAULT_BACKEND_URL : backendUrl.trim();
         return raw.endsWith("/") ? raw.substring(0, raw.length() - 1) : raw;
     }
 
@@ -57,6 +58,11 @@ public final class ModConfig {
                 String json = Files.readString(source, StandardCharsets.UTF_8);
                 ModConfig loaded = GSON.fromJson(json, ModConfig.class);
                 if (loaded != null) {
+                    if (loaded.backendUrl != null && isLocalUrl(loaded.backendUrl)) {
+                        loaded.backendUrl = DEFAULT_BACKEND_URL;
+                        Files.writeString(path, GSON.toJson(loaded), StandardCharsets.UTF_8);
+                        RealityRPClientMod.LOGGER.info("Updated local backend address in {} to {}", FILE_NAME, DEFAULT_BACKEND_URL);
+                    }
                     if (!Files.exists(path)) {
                         Files.writeString(path, GSON.toJson(loaded), StandardCharsets.UTF_8);
                     }
@@ -75,5 +81,11 @@ public final class ModConfig {
             RealityRPClientMod.LOGGER.warn("Could not write default {}: {}", FILE_NAME, e.getMessage());
         }
         return defaults;
+    }
+
+    private static boolean isLocalUrl(String url) {
+        String lower = url.trim().toLowerCase(java.util.Locale.ROOT);
+        return lower.startsWith("http://localhost") || lower.startsWith("https://localhost")
+                || lower.startsWith("http://127.0.0.1") || lower.startsWith("https://127.0.0.1");
     }
 }

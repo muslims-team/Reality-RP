@@ -1,5 +1,5 @@
 {
-  "backendUrl": "http://localhost:4000",
+  "backendUrl": "https://reality-rp-qohz.onrender.com",
   "characterScreenBackground": "config/realityrp/assets/character_bg.png",
   "characterScreenLogo": "config/realityrp/assets/server_logo.png",
   "characterScreenOverlayOpacity": 0.58
